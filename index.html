@@ -1,0 +1,3575 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Undercover Pro - Red City Ultimate</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-black: #050505;
+            --bg-soft: #0b0b0d;
+            --bg-panel: rgba(10, 10, 10, 0.78);
+            --bg-panel-2: rgba(20, 9, 10, 0.9);
+
+            --red-1: #ff2641;
+            --red-2: #d90429;
+            --red-3: #7f0010;
+            --red-4: #ff6a74;
+            --red-5: #ffc2c8;
+
+            --white-1: #ffffff;
+            --white-2: #f4f4f5;
+            --white-3: #d8d8dc;
+            --white-4: #9898a1;
+
+            --border-soft: rgba(255, 255, 255, 0.08);
+            --border-red: rgba(255, 38, 65, 0.36);
+
+            --shadow-deep: 0 20px 40px rgba(0, 0, 0, 0.42);
+            --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+            --glow-red: 0 0 16px rgba(255, 38, 65, 0.25), 0 0 44px rgba(255, 38, 65, 0.12);
+            --glow-red-strong: 0 0 20px rgba(255, 38, 65, 0.45), 0 0 54px rgba(255, 38, 65, 0.22);
+
+            --radius-xl: 30px;
+            --radius-lg: 24px;
+            --radius-md: 18px;
+            --radius-sm: 14px;
+
+            --transition-fast: 0.18s ease;
+            --transition-mid: 0.3s ease;
+            --transition-slow: 0.55s ease;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            overflow-y: auto;
+            background: #050505;
+            color: var(--white-1);
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            position: relative;
+            display: block;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        .city-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(255, 40, 40, 0.18), transparent 28%),
+                radial-gradient(circle at 85% 12%, rgba(255, 0, 64, 0.10), transparent 22%),
+                radial-gradient(circle at 15% 18%, rgba(255, 130, 140, 0.08), transparent 24%),
+                linear-gradient(180deg, #170607 0%, #0a0a0b 44%, #030303 100%);
+        }
+
+        .city-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.52) 42%, rgba(0, 0, 0, 0.16) 100%);
+            z-index: 1;
+        }
+
+        .city-grid {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.68));
+            opacity: 0.45;
+        }
+
+        .city-haze {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                radial-gradient(circle at 50% 100%, rgba(255, 0, 0, 0.12), transparent 35%),
+                radial-gradient(circle at 30% 80%, rgba(255, 40, 40, 0.08), transparent 28%),
+                radial-gradient(circle at 70% 72%, rgba(255, 60, 60, 0.08), transparent 26%);
+            filter: blur(20px);
+            animation: hazeMove 11s ease-in-out infinite alternate;
+        }
+
+        @keyframes hazeMove {
+            0% { transform: translateY(0px) scale(1); }
+            100% { transform: translateY(-8px) scale(1.03); }
+        }
+
+        .city-skyline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 46%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .building-layer {
+            position: absolute;
+            bottom: 0;
+            left: -3%;
+            width: 106%;
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            gap: 0.4%;
+        }
+
+        .building {
+            position: relative;
+            flex: 1;
+            min-width: 18px;
+            background: linear-gradient(180deg, #140607 0%, #060606 100%);
+            border-top: 1px solid rgba(255,255,255,0.03);
+            box-shadow: inset 0 0 30px rgba(255, 0, 0, 0.03);
+        }
+
+        .building::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0 12px,
+                    rgba(255,255,255,0.015) 12px 13px
+                ),
+                repeating-linear-gradient(
+                    to right,
+                    transparent 0 10px,
+                    rgba(255,255,255,0.018) 10px 11px
+                );
+            opacity: 0.35;
+        }
+
+        .building::after {
+            content: "";
+            position: absolute;
+            inset: 8% 16% 10% 16%;
+            background:
+                radial-gradient(circle at 20% 15%, rgba(255,50,50,0.28), transparent 8%),
+                radial-gradient(circle at 60% 35%, rgba(255,255,255,0.12), transparent 6%),
+                radial-gradient(circle at 40% 60%, rgba(255,30,45,0.18), transparent 7%),
+                radial-gradient(circle at 70% 80%, rgba(255,255,255,0.08), transparent 5%);
+            opacity: 0.8;
+            filter: blur(1px);
+        }
+
+        .layer-back .building {
+            background: linear-gradient(180deg, #1a0708 0%, #080808 100%);
+            opacity: 0.46;
+            filter: blur(1px);
+        }
+
+        .layer-mid .building {
+            opacity: 0.72;
+        }
+
+        .layer-front .building {
+            opacity: 1;
+            box-shadow:
+                inset 0 0 22px rgba(255, 0, 0, 0.06),
+                0 -4px 24px rgba(255, 0, 0, 0.04);
+        }
+
+        .layer-back { transform: translateY(8px) scale(1.01); }
+        .layer-mid { transform: translateY(2px) scale(1.005); }
+        .layer-front { transform: translateY(0px); }
+
+        .city-floor-glow {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 28%;
+            z-index: 4;
+            background:
+                linear-gradient(to top, rgba(255, 10, 30, 0.18), transparent 50%),
+                linear-gradient(to top, rgba(255, 255, 255, 0.03), transparent 35%);
+            filter: blur(14px);
+        }
+
+        .scanline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -12%;
+            height: 18%;
+            z-index: 5;
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 40, 40, 0.12),
+                rgba(255, 255, 255, 0)
+            );
+            filter: blur(12px);
+            animation: scanner 7s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scanner {
+            0% {
+                transform: translateY(-30vh);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 0.92; }
+            100% {
+                transform: translateY(120vh);
+                opacity: 0;
+            }
+        }
+
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 470px;
+            min-height: 100vh;
+            height: auto;
+            margin: 0 auto;
+            perspective: 1600px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            min-height: 100vh;
+            height: auto;
+            padding: calc(20px + var(--safe-top)) 18px calc(34px + var(--safe-bottom));
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            animation: screenFade 0.42s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes screenFade {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 10px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .left-actions,
+        .right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-title {
+            text-align: center;
+            margin: 8px 0 18px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-main {
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(2.3rem, 7vw, 3.8rem);
+            line-height: 0.96;
+            font-weight: 900;
+            color: var(--white-1);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-shadow:
+                0 0 8px rgba(255,255,255,0.15),
+                0 0 18px rgba(255,0,0,0.16),
+                0 0 38px rgba(255,0,0,0.22);
+            animation: titlePulse 3.3s ease-in-out infinite;
+        }
+
+        .brand-sub {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            letter-spacing: 0.34em;
+            color: rgba(255,255,255,0.76);
+            text-transform: uppercase;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% {
+                transform: scale(1);
+                text-shadow:
+                    0 0 8px rgba(255,255,255,0.15),
+                    0 0 18px rgba(255,0,0,0.16),
+                    0 0 38px rgba(255,0,0,0.22);
+            }
+            50% {
+                transform: scale(1.02);
+                text-shadow:
+                    0 0 10px rgba(255,255,255,0.22),
+                    0 0 24px rgba(255,38,65,0.24),
+                    0 0 54px rgba(255,38,65,0.26);
+            }
+        }
+
+        .section-title {
+            font-size: 1.12rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin: 0 0 10px;
+        }
+
+        .section-caption {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,0.7);
+            margin: 0 0 16px;
+            line-height: 1.55;
+        }
+
+        .glass-card {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                linear-gradient(180deg, rgba(36, 8, 10, 0.92), rgba(5, 5, 5, 0.9));
+            border: 1px solid var(--border-soft);
+            border-radius: var(--radius-xl);
+            padding: 18px;
+            box-shadow: var(--shadow-panel);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.08), transparent 35%),
+                radial-gradient(circle at 20% 0%, rgba(255,30,45,0.10), transparent 35%);
+            pointer-events: none;
+        }
+
+        .glass-card.red-accent {
+            border-color: var(--border-red);
+            box-shadow: var(--shadow-panel), var(--glow-red);
+        }
+
+        .floating-card {
+            animation: floatCard 5.5s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        button {
+            appearance: none;
+            border: none;
+            outline: none;
+            border-radius: 18px;
+            min-height: 54px;
+            padding: 15px 18px;
+            font-size: 0.96rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition:
+                transform var(--transition-fast),
+                box-shadow var(--transition-mid),
+                filter var(--transition-mid),
+                background var(--transition-mid),
+                color var(--transition-mid),
+                border-color var(--transition-mid),
+                opacity var(--transition-mid);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                120deg,
+                transparent 20%,
+                rgba(255,255,255,0.16) 45%,
+                transparent 70%
+            );
+            transform: translateX(-120%);
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        button:hover::before,
+        button:focus-visible::before {
+            transform: translateX(120%);
+        }
+
+        button:active {
+            transform: translateY(2px) scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #ff4d5f 0%, #d90429 100%);
+            color: #fff;
+            box-shadow:
+                0 12px 22px rgba(217, 4, 41, 0.24),
+                0 0 0 1px rgba(255,255,255,0.05) inset;
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus-visible {
+            box-shadow:
+                0 16px 28px rgba(217, 4, 41, 0.3),
+                0 0 18px rgba(255, 38, 65, 0.28);
+            filter: brightness(1.04);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+            color: var(--white-1);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.22);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus-visible {
+            background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.06));
+        }
+
+        .btn-white {
+            background: linear-gradient(180deg, #ffffff 0%, #ebebee 100%);
+            color: #111;
+            box-shadow: 0 12px 24px rgba(255,255,255,0.08);
+        }
+
+        .btn-white:hover,
+        .btn-white:focus-visible {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(180deg, #ff5468 0%, #a5001a 100%);
+            color: #fff;
+            box-shadow: 0 12px 24px rgba(165, 0, 26, 0.26);
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .btn-bounce {
+            animation: softBounce 2.8s ease-in-out infinite;
+        }
+
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0); }
+            6% { transform: translateY(-3px); }
+            12% { transform: translateY(0); }
+            18% { transform: translateY(-1px); }
+            24% { transform: translateY(0); }
+        }
+
+        .icon-btn {
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            min-height: 48px;
+            padding: 0;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            font-weight: 900;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04)),
+                rgba(0,0,0,0.45);
+            color: var(--white-1);
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: var(--shadow-deep);
+        }
+
+        .icon-btn:hover,
+        .icon-btn:focus-visible {
+            transform: translateY(-1px) scale(1.03);
+            box-shadow: var(--shadow-deep), var(--glow-red);
+            border-color: rgba(255, 30, 45, 0.28);
+        }
+
+        .icon-btn.hidden {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            min-height: 56px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015)),
+                rgba(0, 0, 0, 0.45);
+            color: #fff;
+            padding: 16px;
+            font-size: 1rem;
+            outline: none;
+            transition:
+                border-color var(--transition-mid),
+                box-shadow var(--transition-mid),
+                background var(--transition-mid);
+        }
+
+        input::placeholder {
+            color: rgba(255,255,255,0.35);
+        }
+
+        input:focus {
+            border-color: rgba(255, 38, 65, 0.45);
+            box-shadow: 0 0 0 3px rgba(255, 38, 65, 0.12);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.55);
+        }
+
+        .inline-add {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .footer-stack {
+            margin-top: auto;
+            display: grid;
+            gap: 12px;
+        }
+
+        .tiny-hint {
+            margin-top: 10px;
+            text-align: center;
+            color: rgba(255,255,255,0.56);
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .counter-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.88);
+        }
+
+        .player-list {
+            margin-top: 16px;
+            overflow: visible;
+            padding-right: 0;
+        }
+
+        .player-list::-webkit-scrollbar,
+        .vote-grid::-webkit-scrollbar,
+        .help-scroll::-webkit-scrollbar,
+        .preset-list::-webkit-scrollbar,
+        .modal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .player-list::-webkit-scrollbar-thumb,
+        .vote-grid::-webkit-scrollbar-thumb,
+        .help-scroll::-webkit-scrollbar-thumb,
+        .preset-list::-webkit-scrollbar-thumb,
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            border-radius: 18px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025)),
+                rgba(0,0,0,0.38);
+            border: 1px solid rgba(255,255,255,0.08);
+            animation: playerSlideIn 0.35s ease;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+        }
+
+        @keyframes playerSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .player-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .avatar-modern,
+        .reveal-avatar,
+        .player-spotlight,
+        .player-card-avatar,
+        .saved-avatar,
+        .preset-avatar {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.07),
+                0 10px 24px rgba(0,0,0,0.22);
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), transparent 35%),
+                linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+                linear-gradient(145deg, rgba(255,40,70,0.12), rgba(255,255,255,0.03));
+        }
+
+        .avatar-modern::after,
+        .reveal-avatar::after,
+        .player-spotlight::after,
+        .saved-avatar::after,
+        .preset-avatar::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 38%);
+            pointer-events: none;
+        }
+
+        .avatar-modern {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .player-name {
+            font-size: 1rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .remove-btn {
+            width: 36px;
+            min-width: 36px;
+            height: 36px;
+            min-height: 36px;
+            border-radius: 12px;
+            padding: 0;
+            font-size: 1rem;
+            font-weight: 900;
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255,255,255,0.88);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .remove-btn:hover,
+        .remove-btn:focus-visible {
+            background: rgba(255, 38, 65, 0.18);
+            color: #fff;
+            border-color: rgba(255, 38, 65, 0.25);
+        }
+
+        .preset-panel {
+            margin-top: 18px;
+        }
+
+        .saved-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .saved-title {
+            font-size: 0.82rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: rgba(255,255,255,0.72);
+        }
+
+        .preset-create {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .preset-list {
+            overflow: visible;
+            display: grid;
+            gap: 10px;
+        }
+
+        .preset-row {
+            display: grid;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 18px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.32);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .preset-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .preset-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .preset-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .preset-name-wrap {
+            min-width: 0;
+        }
+
+        .preset-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preset-count {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.62);
+            margin-top: 2px;
+        }
+
+        .preset-members {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .preset-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .mini-btn {
+            min-height: 40px;
+            padding: 9px 12px;
+            font-size: 0.76rem;
+            border-radius: 14px;
+        }
+
+        #pass-screen {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .pass-wrap {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .player-spotlight {
+            width: 126px;
+            height: 126px;
+            margin: 0 auto 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.15), transparent 35%),
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                rgba(255, 30, 45, 0.10);
+            animation: spotlightFloat 3.6s ease-in-out infinite;
+        }
+
+        @keyframes spotlightFloat {
+            0%, 100% { transform: translateY(0px) rotateZ(0deg); }
+            50% { transform: translateY(-6px) rotateZ(1deg); }
+        }
+
+        .turn-label {
+            text-transform: uppercase;
+            letter-spacing: 0.28em;
+            font-size: 0.78rem;
+            color: var(--red-5);
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .current-player-name {
+            font-size: clamp(2rem, 7vw, 3rem);
+            margin: 0;
+            line-height: 1;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 18px rgba(255, 38, 65, 0.18);
+        }
+
+        .pass-tip {
+            margin-top: 16px;
+            color: rgba(255,255,255,0.68);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        #reveal-screen {
+            justify-content: center;
+            align-items: center;
+            padding-left: 16px;
+            padding-right: 16px;
+        }
+
+        .reveal-top-tools {
+            position: absolute;
+            top: calc(16px + var(--safe-top));
+            left: 16px;
+            right: 16px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .swipe-stage {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            perspective: 1800px;
+        }
+
+        .swipe-instruction {
+            position: absolute;
+            top: 14%;
+            left: 0;
+            right: 0;
+            z-index: 12;
+            text-align: center;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            pointer-events: none;
+        }
+
+        .swipe-icon {
+            font-size: 2.1rem;
+            margin-bottom: 10px;
+            animation: swipeHint 1.5s ease-in-out infinite;
+        }
+
+        @keyframes swipeHint {
+            0%, 100% { transform: translateX(0); opacity: 0.8; }
+            50% { transform: translateX(12px); opacity: 1; }
+        }
+
+        .swipe-text {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.86);
+            text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+        }
+
+        .playing-card {
+            width: min(92vw, 390px);
+            height: min(72vh, 640px);
+            position: relative;
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            transition: transform 0.08s linear;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)),
+                linear-gradient(180deg, rgba(30, 0, 0, 0.86), rgba(5, 5, 5, 0.96));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 -10px 50px rgba(0,0,0,0.8),
+                0 0 0 1px rgba(255,255,255,0.04) inset,
+                0 0 30px rgba(255, 30, 45, 0.15);
+            overflow: hidden;
+            touch-action: none;
+            will-change: transform;
+        }
+
+        .playing-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 0%, rgba(255,255,255,0.08), transparent 25%),
+                radial-gradient(circle at 80% 10%, rgba(255, 30, 45, 0.12), transparent 30%),
+                linear-gradient(135deg, rgba(255,255,255,0.04), transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .playing-card.animating {
+            transition: transform 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+        }
+
+        .playing-card.revealed {
+            box-shadow:
+                0 -10px 50px rgba(0,0,0,0.8),
+                0 0 0 1px rgba(255,255,255,0.04) inset,
+                0 0 44px rgba(255, 30, 45, 0.22);
+        }
+
+        .card-inner {
+            position: absolute;
+            inset: 0;
+            border-radius: 34px;
+            transform-style: preserve-3d;
+            transform: rotateY(0deg);
+            will-change: transform;
+        }
+
+        .playing-card.animating .card-inner {
+            transition: transform 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.15);
+        }
+
+        .card-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 34px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .card-back {
+            z-index: 3;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.05), transparent 30%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255,255,255,0.04) 0 10px,
+                    rgba(255,0,0,0.04) 10px 20px
+                ),
+                linear-gradient(180deg, #170607 0%, #090909 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .card-back-symbol {
+            font-size: 6rem;
+            text-shadow: 0 0 25px rgba(255,30,45,0.25);
+            animation: questionGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes questionGlow {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.88;
+            }
+            50% {
+                transform: scale(1.06);
+                opacity: 1;
+            }
+        }
+
+        .card-front {
+            transform: rotateY(180deg);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01)),
+                linear-gradient(180deg, rgba(30, 0, 0, 0.86), rgba(5, 5, 5, 0.96));
+            z-index: 2;
+        }
+
+        .secret-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            text-align: center;
+            padding: 28px 20px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+            transform: translateZ(1px);
+        }
+
+        .reveal-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.3rem;
+            margin-bottom: 14px;
+        }
+
+        .reveal-player-name {
+            font-size: 1.05rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.88);
+            margin-bottom: 12px;
+        }
+
+        .role-badge {
+            display: none;
+            min-height: 42px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.08);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+                rgba(255, 30, 45, 0.16);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.26);
+        }
+
+        .role-badge.show {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word-badge {
+            min-width: 78%;
+            max-width: 92%;
+            padding: 18px 16px;
+            border-radius: 24px;
+            font-size: clamp(1.8rem, 7vw, 2.8rem);
+            font-weight: 900;
+            color: #fff;
+            margin: 10px 0 14px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+                linear-gradient(180deg, rgba(255, 30, 45, 0.18), rgba(0,0,0,0.2));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 0 18px rgba(255, 30, 45, 0.18),
+                inset 0 1px 0 rgba(255,255,255,0.06);
+            text-shadow:
+                0 0 14px rgba(255, 30, 45, 0.26),
+                0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .secret-warning {
+            margin-top: 4px;
+            margin-bottom: 18px;
+            color: rgba(255,255,255,0.54);
+            font-size: 0.95rem;
+        }
+
+        .role-desc {
+            max-width: 86%;
+            margin: 0 auto 18px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.76);
+        }
+
+        #vote-screen {
+            overflow: visible;
+        }
+
+        .vote-headline {
+            font-size: 1.18rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .starter-info {
+            color: var(--red-5);
+            font-size: 0.84rem;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
+
+        .vote-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            overflow-y: auto;
+            padding-bottom: 18px;
+            margin-bottom: 14px;
+        }
+
+        .player-card {
+            position: relative;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.44);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 22px;
+            padding: 18px 12px;
+            text-align: center;
+            transition:
+                transform var(--transition-mid),
+                box-shadow var(--transition-mid),
+                border-color var(--transition-mid),
+                background var(--transition-mid),
+                opacity var(--transition-mid);
+            box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .player-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent 35%);
+            pointer-events: none;
+        }
+
+        .player-card:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 20px 36px rgba(0,0,0,0.28), 0 0 20px rgba(255, 30, 45, 0.12);
+            border-color: rgba(255, 30, 45, 0.22);
+        }
+
+        .player-card-avatar {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 10px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .player-card-name {
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .player-card-role {
+            font-size: 0.72rem;
+            min-height: 1em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .player-card.eliminated {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)),
+                rgba(80, 8, 14, 0.65);
+            border-color: rgba(255, 30, 45, 0.3);
+            opacity: 0.8;
+            box-shadow:
+                0 12px 26px rgba(0,0,0,0.28),
+                0 0 18px rgba(255, 30, 45, 0.12);
+        }
+
+        #mrwhite-guess-screen {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .guess-wrap {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        .guess-title {
+            margin: 0 0 10px;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .guess-sub {
+            color: rgba(255,255,255,0.72);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .guess-box {
+            display: grid;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .guess-result {
+            min-height: 26px;
+            margin-top: 12px;
+            font-weight: 800;
+            color: var(--red-5);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 250;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeOverlay 0.24s ease;
+        }
+
+        @keyframes fadeOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 430px;
+            max-height: 88vh;
+            overflow: hidden;
+            border-radius: 30px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                linear-gradient(180deg, rgba(35, 8, 10, 0.96), rgba(5, 5, 5, 0.96));
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow:
+                0 24px 70px rgba(0,0,0,0.52),
+                0 0 28px rgba(255, 30, 45, 0.12);
+            transform: translateY(8px) scale(0.98);
+            animation: modalIn 0.28s ease forwards;
+        }
+
+        @keyframes modalIn {
+            to {
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .help-scroll,
+        .modal-scroll {
+            max-height: calc(88vh - 78px);
+            overflow-y: auto;
+            padding: 18px;
+        }
+
+        .help-block {
+            margin-bottom: 16px;
+            padding: 16px;
+            border-radius: 22px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.28);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .help-block h3 {
+            margin: 0 0 10px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .help-block p,
+        .help-block li {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: rgba(255,255,255,0.84);
+        }
+
+        .help-block ul,
+        .help-block ol {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .role-chip-row {
+            display: grid;
+            gap: 10px;
+        }
+
+        .role-chip {
+            border-radius: 18px;
+            padding: 14px;
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.28);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .role-chip strong {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .setting-group {
+            margin-bottom: 16px;
+        }
+
+        .setting-label {
+            display: block;
+            font-size: 0.76rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.75);
+        }
+
+        .setting-hint {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.62);
+            letter-spacing: 0.02em;
+        }
+
+        .modal-actions {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .dialog-text {
+            color: rgba(255,255,255,0.82);
+            line-height: 1.65;
+            font-size: 0.96rem;
+            margin-bottom: 14px;
+        }
+
+        .status-success {
+            color: #b9ffd0;
+        }
+
+        .status-danger {
+            color: #ffb3bb;
+        }
+
+        .empty-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 72px;
+            border-radius: 18px;
+            color: rgba(255,255,255,0.62);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)),
+                rgba(0,0,0,0.22);
+            border: 1px solid rgba(255,255,255,0.06);
+            text-align: center;
+            padding: 14px;
+        }
+
+        .hidden-easter-egg {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(255, 38, 65, 0.26), transparent 30%),
+                radial-gradient(circle at 50% 100%, rgba(255, 106, 116, 0.12), transparent 34%),
+                rgba(0, 0, 0, 0.84);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .loading-overlay.active {
+            display: flex;
+            animation: fadeOverlay 0.22s ease;
+        }
+
+        .loading-card {
+            width: min(90vw, 420px);
+            position: relative;
+            overflow: hidden;
+            padding: 30px 24px 28px;
+            border-radius: 34px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)),
+                linear-gradient(180deg, rgba(40, 8, 10, 0.96), rgba(5, 5, 5, 0.96));
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.6),
+                0 0 50px rgba(255, 38, 65, 0.14);
+            text-align: center;
+        }
+
+        .loading-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255,255,255,0.10), transparent 35%),
+                linear-gradient(135deg, rgba(255,255,255,0.10), transparent 34%);
+            pointer-events: none;
+        }
+
+        .loading-ring {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.08);
+            border-top-color: var(--red-1);
+            border-right-color: rgba(255,255,255,0.24);
+            border-bottom-color: rgba(255, 106, 116, 0.32);
+            animation: spin 1s linear infinite, ringPulse 2.2s ease-in-out infinite;
+            box-shadow: 0 0 34px rgba(255, 38, 65, 0.18);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes ringPulse {
+            0%, 100% { box-shadow: 0 0 16px rgba(255, 38, 65, 0.14); }
+            50% { box-shadow: 0 0 42px rgba(255, 38, 65, 0.28); }
+        }
+
+        .loading-brand {
+            font-family: "Orbitron", sans-serif;
+            font-size: clamp(1.8rem, 6vw, 2.7rem);
+            line-height: 1;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff 0%, #ff6a74 32%, #ffffff 64%, #d90429 100%);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShine 2.5s linear infinite, titlePulse 3.3s ease-in-out infinite;
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 220% 50%; }
+        }
+
+        .loading-sub {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.72);
+        }
+
+        .loading-caption {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.52);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .loading-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .loading-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--red-4);
+            box-shadow: 0 0 18px rgba(255, 38, 65, 0.25);
+            animation: dotJump 1.1s ease-in-out infinite;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes dotJump {
+            0%, 80%, 100% {
+                transform: translateY(0);
+                opacity: 0.45;
+            }
+            40% {
+                transform: translateY(-8px);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .screen {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .playing-card {
+                width: 92%;
+                height: min(70vh, 620px);
+            }
+
+            .word-badge {
+                font-size: 1.7rem;
+            }
+
+            .vote-grid {
+                gap: 12px;
+            }
+
+            .preset-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="city-bg" aria-hidden="true">
+        <div class="city-grid"></div>
+        <div class="city-haze"></div>
+
+        <div class="city-skyline">
+            <div class="building-layer layer-back" id="layer-back"></div>
+            <div class="building-layer layer-mid" id="layer-mid"></div>
+            <div class="building-layer layer-front" id="layer-front"></div>
+        </div>
+
+        <div class="city-floor-glow"></div>
+        <div class="scanline"></div>
+    </div>
+
+    <div class="app-shell">
+        <section id="setup-screen" class="screen active">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <div class="counter-chip" id="player-count-chip">👥 0 / 12</div>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" id="settings-open-btn" type="button" aria-label="Ouvrir les réglages">⚙</button>
+                    <button class="icon-btn" id="help-open-btn" type="button" aria-label="Ouvrir l'aide">?</button>
+                </div>
+            </div>
+
+            <div class="brand-title">
+                <div class="brand-main">UNDERCOVER</div>
+                <div class="brand-sub">Red City Ultimate</div>
+            </div>
+
+            <div class="glass-card red-accent floating-card">
+                <h2 class="section-title">Joueurs</h2>
+                <p class="section-caption">
+                    Ajoute les joueurs de la partie. Tu peux aussi enregistrer plusieurs presets complets de joueurs.
+                </p>
+
+                <div class="inline-add">
+                    <input type="text" id="p-name" placeholder="Nom du joueur..." maxlength="20" />
+                    <button class="btn-secondary" id="add-player-btn" type="button">+ Ajouter</button>
+                </div>
+
+                <div id="p-list" class="player-list"></div>
+
+                <div class="preset-panel">
+                    <div class="saved-head">
+                        <div class="saved-title">Presets de joueurs</div>
+                        <button class="btn-ghost mini-btn" id="clear-presets-btn" type="button">Tout effacer</button>
+                    </div>
+
+                    <div class="preset-create">
+                        <input type="text" id="preset-name-input" placeholder="Nom du preset..." maxlength="30" />
+                        <button class="btn-secondary" id="save-preset-btn" type="button">
+                            Enregistrer la liste actuelle comme preset
+                        </button>
+                    </div>
+
+                    <div id="preset-list" class="preset-list"></div>
+                </div>
+            </div>
+
+            <div class="footer-stack">
+                <button class="btn-primary btn-bounce" id="start-btn" type="button">
+                    Commencer la partie
+                </button>
+            </div>
+
+            <div class="tiny-hint">
+                Minimum 3 joueurs · maximum 12 joueurs
+            </div>
+        </section>
+
+        <section id="pass-screen" class="screen">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <button class="icon-btn hidden" aria-hidden="true">←</button>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" type="button" onclick="openHelp()">?</button>
+                </div>
+            </div>
+
+            <div class="pass-wrap">
+                <div class="player-spotlight" id="p-avatar-pass">🕶️</div>
+                <div class="turn-label">C’est au tour de</div>
+                <h2 class="current-player-name" id="current-player-name">...</h2>
+                <p class="pass-tip">
+                    Passe le téléphone à cette personne, puis laisse-la révéler son mot discrètement.
+                </p>
+            </div>
+
+            <div class="footer-stack">
+                <button class="btn-primary btn-bounce" id="go-reveal-btn" type="button">
+                    Prêt à voir ?
+                </button>
+            </div>
+        </section>
+
+        <section id="reveal-screen" class="screen">
+            <div class="reveal-top-tools">
+                <button class="icon-btn" type="button" onclick="backToSetup()">←</button>
+                <button class="icon-btn" type="button" onclick="openHelp()">?</button>
+            </div>
+
+            <div class="swipe-stage">
+                <div id="swipe-instruction" class="swipe-instruction">
+                    <div class="swipe-icon">👉</div>
+                    <div class="swipe-text">
+                        Glisse la carte vers la droite<br />
+                        pour révéler ton mot
+                    </div>
+                </div>
+
+                <div class="playing-card" id="swipe-card">
+                    <div class="card-inner" id="card-inner">
+                        <div class="card-face card-back">
+                            <div class="card-back-symbol">🕵️</div>
+                        </div>
+
+                        <div class="card-face card-front">
+                            <div class="secret-content">
+                                <div class="reveal-avatar" id="p-avatar-reveal">🕶️</div>
+                                <div class="reveal-player-name" id="p-name-reveal">JOUEUR</div>
+                                <div class="role-badge" id="p-role-reveal">MR. WHITE</div>
+                                <div class="word-badge" id="secret-word">MOT</div>
+                                <p class="role-desc" id="role-description">
+                                    Mémorise ce que tu vois, puis rends le téléphone.
+                                </p>
+                                <p class="secret-warning">Ne montre pas cet écran aux autres.</p>
+                                <button class="btn-white btn-bounce" id="next-btn" type="button">
+                                    J’ai compris
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vote-screen" class="screen">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <div class="counter-chip" id="alive-count-chip">🎯 Vote</div>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" type="button" onclick="openHelp()">?</button>
+                </div>
+            </div>
+
+            <div class="glass-card red-accent" style="margin-bottom: 14px;">
+                <div class="vote-headline">Élimination</div>
+                <div class="starter-info" id="starter-info">Ordre de parole...</div>
+            </div>
+
+            <div class="vote-grid" id="grid"></div>
+
+            <div class="footer-stack">
+                <button class="btn-secondary" id="new-game-btn" type="button">Nouvelle partie</button>
+            </div>
+        </section>
+
+        <section id="mrwhite-guess-screen" class="screen">
+            <div class="top-bar">
+                <div class="left-actions">
+                    <div class="counter-chip">🤍 Dernière chance</div>
+                </div>
+
+                <div class="right-actions">
+                    <button class="icon-btn" type="button" onclick="openHelp()">?</button>
+                </div>
+            </div>
+
+            <div class="guess-wrap">
+                <div class="player-spotlight" id="mw-avatar">🤍</div>
+                <h2 class="guess-title" id="mw-title">Mr. White éliminé</h2>
+                <p class="guess-sub" id="mw-sub">
+                    Tu peux tenter de deviner le mot des civils. Si tu trouves juste, tu reviens dans la partie.
+                </p>
+
+                <div class="glass-card red-accent">
+                    <div class="guess-box">
+                        <input type="text" id="mw-guess-input" placeholder="Écris le mot que tu penses..." maxlength="30" />
+                        <button class="btn-primary" id="mw-try-btn" type="button">Tenter ma chance</button>
+                        <button class="btn-secondary" id="mw-skip-btn" type="button">Abandonner</button>
+                        <div class="guess-result" id="mw-guess-result"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="hidden-easter-egg" aria-hidden="true">yohann the goat</div>
+
+    <div class="loading-overlay" id="loading-overlay" aria-hidden="true">
+        <div class="loading-card">
+            <div class="loading-ring"></div>
+            <div class="loading-brand">yohann the goat</div>
+            <div class="loading-sub">Préparation de la mission</div>
+            <div class="loading-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="loading-caption">Initialisation du Red City System</div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="help-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 class="modal-title">Règles & rôles</h2>
+                <button class="icon-btn" type="button" onclick="closeHelp()">✕</button>
+            </div>
+
+            <div class="help-scroll">
+                <div class="help-block">
+                    <h3>But du jeu</h3>
+                    <p>
+                        La majorité des joueurs sont des <strong>Civils</strong> et partagent le même mot.
+                        Les <strong>Undercovers</strong> ont un mot proche mais différent.
+                        Les <strong>Mr. White</strong> n’ont aucun mot.
+                        Le but est de discuter, semer le doute, puis éliminer les imposteurs.
+                    </p>
+                </div>
+
+                <div class="help-block">
+                    <h3>Les rôles</h3>
+
+                    <div class="role-chip-row">
+                        <div class="role-chip">
+                            <strong>Civil</strong>
+                            Tu connais le mot principal. Donne un indice subtil pour aider les autres civils sans révéler le mot.
+                        </div>
+
+                        <div class="role-chip">
+                            <strong>Undercover</strong>
+                            Tu reçois un mot très proche de celui des civils. Ton objectif est de rester crédible sans te faire repérer.
+                        </div>
+
+                        <div class="role-chip">
+                            <strong>Mr. White</strong>
+                            Tu n’as aucun mot. Tu dois improviser intelligemment à partir de ce que disent les autres.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="help-block">
+                    <h3>Déroulement</h3>
+                    <ol>
+                        <li>Ajoutez les joueurs sur l’écran d’accueil.</li>
+                        <li>Ouvrez les réglages via l’icône ⚙ pour choisir le nombre d’Undercover et de Mr. White.</li>
+                        <li>Chaque joueur prend le téléphone à son tour et révèle discrètement sa carte.</li>
+                        <li>Quand tout le monde a vu sa carte, chacun donne un indice à l’oral.</li>
+                        <li>Le groupe vote pour éliminer le joueur le plus suspect.</li>
+                        <li>Si un Mr. White est éliminé, il peut tenter de deviner le mot des civils.</li>
+                    </ol>
+                </div>
+
+                <div class="help-block">
+                    <h3>Important</h3>
+                    <ul>
+                        <li>Les Civils et les Undercover voient seulement leur mot, sans indication de rôle.</li>
+                        <li>Seul Mr. White voit explicitement qu’il est Mr. White.</li>
+                        <li>Quand un joueur est éliminé, son rôle apparaît dans l’écran de vote.</li>
+                    </ul>
+                </div>
+
+                <div class="help-block">
+                    <h3>Conseils</h3>
+                    <ul>
+                        <li>Évite les indices trop évidents.</li>
+                        <li>Évite aussi les indices trop vagues, sinon tu paraîtras suspect.</li>
+                        <li>Surveille les hésitations, les répétitions et les contradictions.</li>
+                        <li>Mr. White doit surtout lire l’ambiance et improviser au bon moment.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 class="modal-title">Réglages</h2>
+                <button class="icon-btn" type="button" onclick="closeSettings()">✕</button>
+            </div>
+
+            <div class="modal-scroll">
+                <div class="setting-group">
+                    <label class="setting-label" for="n-und">Nombre d’Undercover</label>
+                    <input type="number" id="n-und" value="1" min="1" max="10" />
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label" for="n-wh">Nombre de Mr. White</label>
+                    <input type="number" id="n-wh" value="0" min="0" max="10" />
+                </div>
+
+                <div class="setting-hint" id="settings-hint">Chargement des limites...</div>
+
+                <div class="modal-actions">
+                    <button class="btn-primary" type="button" onclick="saveSettings()">Enregistrer</button>
+                    <button class="btn-secondary" type="button" onclick="closeSettings()">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="message-modal" aria-hidden="true">
+        <div class="modal-card" style="max-width:400px;">
+            <div class="modal-head">
+                <h2 class="modal-title" id="message-title">Message</h2>
+                <button class="icon-btn" type="button" onclick="closeMessage()">✕</button>
+            </div>
+
+            <div class="modal-scroll">
+                <div class="dialog-text" id="message-text"></div>
+                <div class="modal-actions">
+                    <button class="btn-primary" type="button" id="message-ok-btn">Compris</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirm-modal" aria-hidden="true">
+        <div class="modal-card" style="max-width:400px;">
+            <div class="modal-head">
+                <h2 class="modal-title" id="confirm-title">Confirmation</h2>
+                <button class="icon-btn" type="button" onclick="closeConfirm()">✕</button>
+            </div>
+
+            <div class="modal-scroll">
+                <div class="dialog-text" id="confirm-text"></div>
+                <div class="modal-actions">
+                    <button class="btn-danger" type="button" id="confirm-yes-btn">Confirmer</button>
+                    <button class="btn-secondary" type="button" id="confirm-no-btn">Annuler</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let players = [];
+        let roles = [];
+        let currentIdx = 0;
+        let setupSnapshot = null;
+        let currentCivilWord = "";
+        let pendingEliminationIndex = null;
+        let gameStarting = false;
+
+        const avatars = [
+            "🕶️", "🤖", "👽", "🦊", "🐼", "🐯",
+            "🦁", "🐺", "🐉", "🦄", "🔥", "⚡"
+        ];
+
+        const pairs = [
+            ["Chien", "Chat"],
+            ["Avion", "Hélicoptère"],
+            ["Forêt", "Jungle"],
+            ["Pizza", "Burger"],
+            ["Mer", "Océan"],
+            ["Lune", "Soleil"],
+            ["Miroir", "Vitre"],
+            ["Coussin", "Oreiller"],
+            ["Savon", "Shampoing"],
+            ["Chocolat", "Nutella"],
+            ["Montagne", "Colline"],
+            ["Vélo", "Moto"],
+            ["Livre", "Magazine"],
+            ["Crayon", "Stylo"],
+            ["Guitare", "Piano"],
+            ["Paris", "Londres"],
+            ["iPhone", "Samsung"],
+            ["YouTube", "Netflix"],
+            ["Coca", "Pepsi"],
+            ["Tennis", "Ping-pong"],
+            ["Bière", "Vin"],
+            ["Café", "Thé"],
+            ["Or", "Argent"],
+            ["Neige", "Glace"],
+            ["Feu", "Fumée"],
+            ["Voiture", "Camion"],
+            ["Docteur", "Infirmier"],
+            ["Rose", "Tulipe"],
+            ["Plage", "Désert"],
+            ["Train", "Métro"],
+            ["Bateau", "Yacht"],
+            ["Téléphone", "Tablette"],
+            ["Pomme", "Poire"],
+            ["Banane", "Mangue"],
+            ["Riz", "Pâtes"],
+            ["Boulangerie", "Pâtisserie"],
+            ["Chaussure", "Botte"],
+            ["Lac", "Rivière"],
+            ["Lion", "Tigre"],
+            ["Hiver", "Automne"]
+            ["oscilloscope numérique", "multimètre TRMS"],
+            ["routeur mesh", "borne Wi-Fi"],
+            ["SSD NVMe", "SSD SATA"],
+            ["micro XLR", "micro USB"],
+            ["NAS Synology", "cloud Dropbox"],
+            ["filament PLA", "filament PETG"],
+            ["aérographe", "pistolet HVLP"],
+            ["stabilisateur gimbal", "trépied carbone"],
+            ["fer à souder", "station de soudage"],
+            ["projecteur laser", "beamer LCD"],
+            ["Boeing 737", "Airbus A320"],
+            ["Nikon Z8", "Canon EOS R5"],
+            ["Leica M11", "Hasselblad X2D"],
+            ["Bose QC Ultra", "Sonos Era 300"],
+            ["Adidas Ultraboost", "Puma RS-X"],
+            ["Tesla Model 3", "Rivian R1T"],
+            ["Norvège", "Suède"],
+            ["Slovaquie", "Slovénie"],
+            ["Lettonie", "Lituanie"],
+            ["Danemark", "Finlande"],
+            ["Singapour", "Malaisie"],
+            ["Belgique", "Pays-Bas"],
+            ["Portugal", "Espagne"],
+            ["Japon", "Corée du Sud"],
+            ["Apple", "Samsung"],
+            ["Xiaomi", "OnePlus"],
+            ["Xbox", "PlayStation"],
+            ["Gmail", "Outlook"],
+            ["Docker", "Podman"],
+            ["Linux", "BSD"],
+            ["Kubernetes", "OpenShift"],
+            ["React", "Vue"],
+            ["Figma", "Sketch"],
+            ["PostgreSQL", "MySQL"],
+            ["Redis", "Memcached"],
+            ["IPv4", "IPv6"],
+            ["HTTP/2", "HTTP/3"],
+            ["Kafka", "RabbitMQ"],
+            ["scalpel", "curette"],
+            ["papyrus", "parchemin"],
+            ["satellite", "balise"],
+            ["générateur", "onduleur"],
+            ["cryptographie", "stéganographie"],
+            ["cryptomonnaie", "blockchain"],
+            ["lithographie", "photogravure"],
+            ["palonnier", "manche à balai"],
+            ["hélicoptère", "autogire"],
+            ["astronomie", "astrophysique"],
+            ["céramique", "porcelaine"],
+            ["glycémie", "insuline"],
+            ["moteur diesel", "moteur essence"],
+            ["serveur physique", "machine virtuelle"],
+            ["firewall", "proxy"],
+            ["hôpital", "clinique"],
+            ["IRM", "scanner"],
+            ["réacteur nucléaire", "centrale thermique"],
+            ["turbine", "alternateur"],
+            ["châssis monocoque", "châssis tubulaire"],
+            ["capteur CMOS", "capteur CCD"],
+            ["RAW", "JPEG"],
+            ["Linux Mint", "Ubuntu"],
+            ["macOS", "iPadOS"],
+            ["PCIe 4.0", "PCIe 5.0"],
+            ["DDR4", "DDR5"],
+            ["UHD", "OLED"],
+            ["HDR10", "Dolby Vision"],
+            ["MIDI", "USB Audio"],
+            ["VLC", "mpv"],
+            ["Rust", "Go"],
+            ["TypeScript", "JavaScript"],
+            ["GraphQL", "REST"],
+            ["SSD", "disque dur"],
+            ["Wi-Fi", "câble Ethernet"],
+            ["Bluetooth", "infrarouge"],
+            ["écran OLED", "écran LCD"],
+            ["processeur", "carte graphique"],
+            ["sauvegarde", "synchronisation"],
+            ["streaming", "téléchargement"],
+            ["open source", "logiciel propriétaire"],
+            ["serveur", "ordinateur local"],
+            ["pare-feu", "antivirus"],
+            ["fibre optique", "câble coaxial"],
+            ["cloud", "disque dur externe"],
+            ["VPN", "proxy"],
+            ["imprimante laser", "imprimante jet d'encre"],
+            ["clavier mécanique", "clavier à membrane"],
+            ["souris sans fil", "trackpad"],
+            ["écran tactile", "écran classique"],
+            ["charge sans fil", "câble USB"],
+            ["batterie lithium", "pile alcaline"],
+            ["voiture électrique", "voiture thermique"],
+            ["panneau solaire", "groupe électrogène"],
+            ["ampoule LED", "ampoule halogène"],
+            ["serrure connectée", "serrure à clé"],
+            ["robot aspirateur", "balai électrique"],
+            ["montre connectée", "montre mécanique"],
+            ["appareil photo", "smartphone"],
+            ["drone", "hélicoptère télécommandé"],
+            ["imprimante 3D", "découpeuse laser"],
+            ["Arduino", "Raspberry Pi"],
+            ["écran 144Hz", "écran 60Hz"],
+            ["format RAW", "format JPEG"],
+            ["codec vidéo", "format audio"],
+            ["abonnement mensuel", "achat définitif"],
+            ["stockage cloud", "serveur local"],
+            ["biométrie", "mot de passe"],
+            ["double authentification", "code PIN"],
+            ["réseau privé", "réseau public"],
+            ["adresse IP fixe", "adresse IP dynamique"],
+            ["nom de domaine", "adresse IP"],
+            ["hébergement mutualisé", "serveur dédié"],
+            ["base de données", "fichier texte"],
+            ["application mobile", "site web"],
+            ["notification push", "email"],
+            ["interface tactile", "commande vocale"],
+            ["objectif grand angle", "téléobjectif"],
+            ["capteur CMOS", "pellicule argentique"],
+            ["microphone cardioïde", "microphone omnidirectionnel"],
+            ["casque audio", "enceinte Bluetooth"],
+            ["ampli à lampes", "ampli numérique"],
+            ["vinyle", "MP3"],
+            ["télévision", "vidéoprojecteur"],
+            ["antenne satellite", "box internet"],
+            ["thermostat connecté", "thermostat mécanique"],
+            ["compteur intelligent", "compteur analogique"],
+            ["switch réseau", "répéteur Wi-Fi"],
+            ["point d'accès Wi-Fi", "câble réseau"],
+            ["système RAID", "sauvegarde externe"],
+            ["machine virtuelle", "conteneur"],
+            ["logiciel de montage", "logiciel de retouche"],
+            ["reconnaissance vocale", "reconnaissance faciale"],
+            ["GPS", "boussole"],
+            ["capteur de mouvement", "détecteur de fumée"],
+            ["alarme connectée", "alarme filaire"],
+            ["Naruto", "Boruto"],
+            ["Vegeta", "Trunks"],
+            ["Piccolo", "Gohan"],
+            ["Jiraiya", "Tsunade"],
+            ["Kakashi", "Gai"],
+            ["Itachi", "Shisui"],
+            ["Gaara", "Temari"],
+            ["Rock Lee", "Neji"],
+            ["Hinata", "Hanabi"],
+            ["Orochimaru", "Kabuto"],
+            ["Pain", "Konan"],
+            ["Minato", "Kushina"],
+            ["Asuma", "Shikamaru"],
+            ["Ino", "Sakura"],
+            ["Krillin", "Yamcha"],
+            ["Bulma", "Chi-Chi"],
+            ["Gohan", "Goten"],
+            ["Android 17", "Android 18"],
+            ["Majin Buu", "Kid Buu"],
+            ["Whis", "Beerus"],
+            ["Broly", "Paragus"],
+            ["Nami", "Robin"],
+            ["Sanji", "Zeff"],
+            ["Usopp", "Yasopp"],
+            ["Chopper", "Dr. Kureha"],
+            ["Franky", "Iceberg"],
+            ["Brook", "Laboon"],
+            ["Ace", "Sabo"],
+            ["Shanks", "Mihawk"],
+            ["Crocodile", "Doflamingo"],
+            ["Katakuri", "Big Mom"],
+            ["Zoro", "Kuina"],
+            ["Killua", "Alluka"],
+            ["Kurapika", "Leorio"],
+            ["Hisoka", "Illumi"],
+            ["Meruem", "Komugi"],
+            ["Netero", "Zeno"],
+            ["Tanjiro", "Inosuke"],
+            ["Zenitsu", "Gramps"],
+            ["Rengoku", "Tengen"],
+            ["Shinobu", "Kanae"],
+            ["Giyu", "Sabito"],
+            ["Muzan", "Kokushibo"],
+            ["Deku", "Mirio"],
+            ["Todoroki", "Dabi"],
+            ["Aizawa", "Present Mic"],
+            ["Hawks", "Endeavor"],
+            ["Shigaraki", "Kurogiri"],
+            ["Ochaco", "Tsuyu"],
+            ["Kirishima", "Mina"],
+            ["Edward", "Winry"],
+            ["Roy Mustang", "Riza Hawkeye"],
+            ["Scar", "Wrath"]
+            ["prise connectée", "minuterie mécanique"],
+            ["Eminem", "50 Cent"],
+            ["Dr. Dre", "Snoop Dogg"],
+            ["Tupac", "Biggie"],
+            ["Jay-Z", "Kanye West"],
+            ["Kendrick Lamar", "J. Cole"],
+            ["Drake", "Future"],
+            ["Lil Wayne", "Birdman"],
+            ["Travis Scott", "Don Toliver"],
+            ["Migos", "Lil Baby"],
+            ["Post Malone", "Swae Lee"],
+            ["Tyler the Creator", "Frank Ocean"],
+            ["A$AP Rocky", "A$AP Ferg"],
+            ["Logic", "Joyner Lucas"],
+            ["Juice WRLD", "XXXTentacion"],
+            ["Playboi Carti", "Lil Uzi Vert"],
+            ["21 Savage", "Metro Boomin"],
+            ["Lil Durk", "King Von"],
+            ["Polo G", "Lil Tjay"],
+            ["Rod Wave", "Lil Baby"],
+            ["NBA YoungBoy", "Quando Rondo"],
+            ["DaBaby", "Roddy Ricch"],
+            ["Gunna", "Young Thug"],
+            ["Trippie Redd", "Ski Mask"],
+            ["Denzel Curry", "JID"],
+            ["Cordae", "YBN Nahmir"],
+            ["NLE Choppa", "Pooh Shiesty"],
+            ["Lil Nas X", "Billy Ray Cyrus"],
+            ["Jack Harlow", "Bryson Tiller"],
+            ["The Weeknd", "Belly"],
+            ["Kid Cudi", "Travis Scott"],
+            ["Meek Mill", "Rick Ross"],
+            ["Wiz Khalifa", "Curren$y"],
+            ["Mac Miller", "Anderson .Paak"],
+            ["Schoolboy Q", "Ab-Soul"],
+            ["Vince Staples", "Earl Sweatshirt"],
+            ["Freddie Gibbs", "Madlib"],
+            ["Pusha T", "Malice"],
+            ["Lil Peep", "Lil Tracy"],
+            ["Yung Lean", "Bladee"],
+            ["Saitama", "Mumen Rider"],
+            ["Garou", "Metal Bat"],
+            ["Tatsumaki", "Fubuki"],
+            ["Mob", "Reigen"],
+            ["Senku", "Chrome"],
+            ["Yuno", "Asta"],
+            ["Baki", "Hanma Yujiro"],
+            ["Ippo", "Takamura"],
+            ["Yusuke", "Kuwabara"],
+            ["Hiei", "Kurama"],
+            ["Toguro", "Sensui"],
+            ["Kenshin", "Saito"],
+            ["Shishio", "Sojiro"],
+            ["Spike", "Jet"],
+            ["Faye", "Ed"],
+            ["Vicious", "Julia"],
+            ["Mugen", "Jin"],
+            ["Guts", "Griffith"],
+            ["Casca", "Judeau"],
+            ["Thorfinn", "Askeladd"],
+            ["Kaneki", "Hide"],
+            ["Touka", "Hinami"],
+            ["Amon", "Akira"],
+            ["Light", "Misa"],
+            ["Near", "Mello"],
+            ["Ryuk", "Rem"],
+            ["Lelouch", "Suzaku"],
+            ["C.C.", "Kallen"],
+            ["Shinji", "Kaworu"],
+            ["Asuka", "Rei"],
+            ["Simon", "Kamina"],
+            ["Yoko", "Nia"],
+            ["Reinhard", "Yang Wenli"],
+            ["Sora", "Shiro"],
+            ["Ainz", "Albedo"],
+            ["Subaru", "Emilia"],
+            ["Rem", "Ram"],
+            ["Kazuma", "Aqua"],
+            ["Megumin", "Darkness"],
+            ["Rimuru", "Shizu"],
+            ["Goblin Slayer", "Priestess"],
+            ["Naofumi", "Raphtalia"],
+            ["Batman", "Robin"],
+            ["Nightwing", "Red Hood"],
+            ["Green Arrow", "Black Canary"],
+            ["Hawkman", "Hawkgirl"],
+            ["Shazam", "Black Adam"],
+            ["Cyborg", "Beast Boy"],
+            ["Starfire", "Raven"],
+            ["Deathstroke", "Deadshot"],
+            ["Lex Luthor", "Brainiac"],
+            ["Scarecrow", "Riddler"],
+            ["Two-Face", "Penguin"],
+            ["Catwoman", "Poison Ivy"],
+            ["Spider-Man", "Black Cat"],
+            ["Daredevil", "Elektra"],
+            ["Punisher", "Daredevil"],
+            ["Doctor Strange", "Wong"],
+            ["Ant-Man", "Wasp"],
+            ["Star-Lord", "Gamora"],
+            ["Rocket", "Groot"],
+            ["Vision", "Scarlet Witch"],
+            ["Winter Soldier", "Falcon"],
+            ["War Machine", "Iron Patriot"],
+            ["She-Hulk", "Hulk"],
+            ["Moon Knight", "Khonshu"],
+            ["Breaking Bad", "Better Call Saul"],
+            ["Game of Thrones", "House of the Dragon"],
+            ["The Walking Dead", "Fear the Walking Dead"],
+            ["Stranger Things", "Dark"],
+            ["The Witcher", "The Last Kingdom"],
+            ["Peaky Blinders", "Boardwalk Empire"],
+            ["True Detective", "Mindhunter"],
+            ["Black Mirror", "The Twilight Zone"],
+            ["Westworld", "Altered Carbon"],
+            ["The Boys", "Invincible"],
+            ["The Mandalorian", "The Book of Boba Fett"],
+            ["Rick and Morty", "Solar Opposites"],
+            ["BoJack Horseman", "Big Mouth"],
+            ["Arcane", "Cyberpunk: Edgerunners"],
+            ["The Last of Us", "The Walking Dead"],
+            ["Vikings", "The Last Kingdom"],
+            ["Narcos", "El Chapo"],
+            ["Ozark", "Breaking Bad"],
+            ["Succession", "Billions"],
+            ["The Crown", "Downton Abbey"],
+            ["Euphoria", "Skins"],
+            ["Sex Education", "The End of the F***ing World"],
+            ["Wednesday", "The Chilling Adventures of Sabrina"],
+            ["Squid Game", "Alice in Borderland"],
+            ["Money Heist", "Lupin"],
+            ["Dark", "1899"],
+            ["The Umbrella Academy", "Doom Patrol"],
+            ["Watchmen", "The Boys"],
+            ["The Office", "Parks and Recreation"],
+            ["Brooklyn Nine-Nine", "Community"],
+            ["Friends", "How I Met Your Mother"],
+            ["Seinfeld", "Curb Your Enthusiasm"],
+            ["Silicon Valley", "Halt and Catch Fire"],
+            ["Mad Men", "The Marvelous Mrs. Maisel"],
+            ["The Sopranos", "The Wire"],
+            ["Twin Peaks", "True Detective"],
+            ["Lost", "The Leftovers"],
+            ["Fringe", "The X-Files"],
+            ["Battlestar Galactica", "The Expanse"],
+            ["Star Trek", "Stargate"],
+            ["Doctor Who", "Torchwood"],
+            ["Buffy", "Charmed"],
+            ["Supernatural", "Grimm"],
+            ["The Vampire Diaries", "The Originals"],
+            ["Teen Wolf", "Shadow Hunters"],
+            ["Sherlock", "Elementary"],
+            ["Hannibal", "Dexter"],
+            ["Prison Break", "Escape at Dannemora"],
+            ["24", "Homeland"],
+            ["House of Cards", "Designated Survivor"],
+            ["Mr. Robot", "Halt and Catch Fire"],
+            ["Attack on Titan", "Kabaneri of the Iron Fortress"],
+            ["Demon Slayer", "Jujutsu Kaisen"],
+            ["My Hero Academia", "One Punch Man"],
+            ["Hunter x Hunter", "Yu Yu Hakusho"],
+            ["Fullmetal Alchemist", "Soul Eater"],
+            ["Death Note", "Code Geass"],
+            ["Steins;Gate", "Erased"],
+            ["Cowboy Bebop", "Samurai Champloo"],
+            ["Neon Genesis Evangelion", "Darling in the Franxx"],
+            ["Mob Psycho 100", "One Punch Man"],
+            ["Vinland Saga", "Kingdom"],
+            ["Berserk", "Claymore"],
+            ["Tokyo Ghoul", "Parasyte"],
+            ["Chainsaw Man", "Fire Punch"],
+            ["Spy x Family", "Kaguya-sama"],
+            ["The Matrix", "Inception"],
+            ["Interstellar", "The Martian"],
+            ["Blade Runner", "Ghost in the Shell"],
+            ["Mad Max", "The Road"],
+            ["John Wick", "The Equalizer"],
+            ["Mission Impossible", "James Bond"],
+            ["Fast and Furious", "Need for Speed"],
+            ["The Avengers", "Justice League"],
+            ["Iron Man", "Batman Begins"],
+            ["Spider-Man", "The Amazing Spider-Man"],
+            ["Deadpool", "Kick-Ass"],
+            ["Logan", "The Last of Us"],
+            ["Joker", "Taxi Driver"],
+            ["The Dark Knight", "Heat"],
+            ["Fight Club", "American Psycho"],
+            ["Shutter Island", "Gone Girl"],
+            ["The Prestige", "The Illusionist"],
+            ["Prisoners", "Zodiac"],
+            ["Se7en", "Silence of the Lambs"],
+            ["The Sixth Sense", "The Others"],
+            ["Get Out", "Us"],
+            ["A Quiet Place", "Bird Box"],
+            ["Hereditary", "Midsommar"],
+            ["The Conjuring", "Insidious"],
+            ["It", "Stranger Things"],
+            ["The Shining", "Doctor Sleep"],
+            ["Alien", "Prometheus"],
+            ["Predator", "The Thing"],
+            ["Terminator", "RoboCop"],
+            ["Call of Duty", "Battlefield"],
+            ["Fortnite", "PUBG"],
+            ["League of Legends", "Dota 2"],
+            ["Overwatch", "Team Fortress 2"],
+            ["Counter-Strike", "Valorant"],
+            ["Minecraft", "Terraria"],
+            ["Dark Souls", "Bloodborne"],
+            ["Sekiro", "Ghost of Tsushima"],
+            ["Elden Ring", "The Witcher 3"],
+            ["Skyrim", "Oblivion"],
+            ["Fallout", "Metro"],
+            ["Bioshock", "Dishonored"],
+            ["Portal", "The Stanley Parable"],
+            ["Half-Life", "Black Mesa"],
+            ["Halo", "Destiny"],
+            ["Gears of War", "Uncharted"],
+            ["The Last of Us", "Days Gone"],
+            ["Red Dead Redemption", "GTA"],
+            ["Assassin's Creed", "Ghost of Tsushima"],
+            ["Far Cry", "Just Cause"],
+            ["Resident Evil", "Silent Hill"],
+            ["Dead Space", "The Callisto Protocol"],
+            ["God of War", "Devil May Cry"],
+            ["Bayonetta", "Devil May Cry"],
+            ["Hollow Knight", "Celeste"],
+            ["Cuphead", "Mega Man"],
+            ["Sonic", "Crash Bandicoot"],
+            ["Mario Kart", "Crash Team Racing"],
+            ["Super Smash Bros", "PlayStation All-Stars"],
+            ["Street Fighter", "Tekken"],
+            ["Mortal Kombat", "Injustice"],
+            ["FIFA", "PES"],
+            ["NBA 2K", "NBA Live"],
+            ["Rocket League", "Fall Guys"],
+            ["Among Us", "Town of Salem"],
+            ["Stardew Valley", "Harvest Moon"],
+            ["Animal Crossing", "The Sims"],
+            ["Supreme", "Palace"],
+            ["Off-White", "Fear of God"],
+            ["Stüssy", "Carhartt WIP"],
+            ["Bape", "Neighborhood"],
+            ["Anti Social Social Club", "Golf Wang"],
+            ["Vlone", "Revenge"],
+            ["Trapstar", "Corteiz"],
+            ["Essentials", "Represent"],
+            ["Cactus Plant Flea Market", "Brain Dead"],
+            ["Human Made", "Kith"],
+            ["Aimé Leon Dore", "Casablanca"],
+            ["Stone Island", "C.P. Company"],
+            ["Palm Angels", "Amiri"],
+            ["Rhude", "John Elliott"],
+            ["Gallery Dept", "Who Decides War"],
+            ["Chrome Hearts", "Vivienne Westwood"],
+            ["Rick Owens", "Julius"],
+            ["Helmut Lang", "Raf Simons"],
+            ["Maison Margiela", "Acne Studios"],
+            ["Balenciaga", "Vetements"],
+            ["Yeezy", "Foam Runner"],
+            ["Travis Scott Merch", "Cactus Jack"],
+            ["Playboi Carti Merch", "Opium"],
+            ["Kanye West", "Don Toliver Merch"],
+            ["Drake OVO", "The Weeknd XO"],
+            ["Asap Rocky AWGE", "Vlone"],
+            ["Tyler the Creator Golf", "Odd Future"],
+            ["Nike", "Adidas"],
+            ["Jordan", "Yeezy"],
+            ["New Balance", "ASICS"],
+            ["Salomon", "Hoka"],
+            ["Arc'teryx", "The North Face"],
+            ["Patagonia", "Columbia"],
+            ["Carhartt", "Dickies"],
+            ["Levi's", "Wrangler"],
+            ["True Religion", "Evisu"],
+            ["Diesel", "G-Star Raw"],
+            ["A.P.C.", "Nudie Jeans"],
+            ["Uniqlo", "Muji"],
+            ["COS", "Arket"],
+            ["Zara", "H&M"],
+            ["AllSaints", "The Kooples"],
+            ["Sandro", "Maje"],
+            ["AMI Paris", "Officine Générale"],
+            ["Norse Projects", "Our Legacy"],
+            ["Dries Van Noten", "Haider Ackermann"],
+            ["Comme des Garçons", "Yohji Yamamoto"],
+            ["Undercover", "Sacai"],
+            ["Visvim", "Kapital"],
+            ["Porter Yoshida", "Master-Piece"],
+            ["WTAPS", "Wacko Maria"],
+            ["Fragment Design", "Ambush"],
+            ["1017 ALYX 9SM", "Heliot Emil"],
+            ["Marine Serre", "GmbH"],
+            ["Eckhaus Latta", "Telfar"],
+            ["Martine Rose", "Craig Green"],
+            ["JW Anderson", "Wales Bonner"],
+            ["Jacquemus", "Coperni"],
+            ["Prada", "Miu Miu"],
+            ["Dior", "Saint Laurent"],
+            ["Gucci", "Louis Vuitton"],
+            ["Bottega Veneta", "Loewe"],
+            ["Burberry", "Barbour"],
+            ["Moncler", "Canada Goose"],
+            ["Moose Knuckles", "Mackage"],
+            ["Represent", "Corteiz"],
+            ["Essentials", "Fear of God"],
+            ["FOG", "FOG Essentials"],
+            ["Nocta", "Nike"],
+            ["Jordan", "Nike SB"],
+            ["Dunk", "Air Force 1"],
+            ["Air Max", "Vapormax"],
+            ["Yeezy 350", "Yeezy 700"],
+            ["Air Jordan 1", "Air Jordan 4"],
+            ["Converse", "Vans"],
+            ["Puma", "Reebok"],
+            ["Fila", "Champion"],
+            ["Kappa", "Umbro"],
+            ["Sergio Tacchini", "Ellesse"],
+            ["Lacoste", "Fred Perry"],
+            ["Polo Ralph Lauren", "Tommy Hilfiger"],
+            ["Nautica", "Vineyard Vines"],
+            ["Patagonia", "Arc'teryx"],
+            ["Helly Hansen", "Napapijri"],
+            ["Fjällräven", "Haglöfs"],
+            ["Bape", "Billionaire Boys Club"],
+            ["Ice Cream", "BBC"],
+            ["The Hundreds", "Diamond Supply Co"],
+            ["HUF", "Obey"],
+            ["10.Deep", "Staple"],
+            ["LRG", "Crooks & Castles"],
+            ["Pink Dolphin", "Black Pyramid"],
+            ["Mishka", "Grizzly Griptape"],
+            ["Thrasher", "Santa Cruz"],
+            ["Baker", "Deathwish"],
+            ["Fucking Awesome", "Hockey"],
+            ["Bronze 56K", "Quasi"],
+            ["Alltimers", "Dime"],
+            ["Polar", "Magenta"],
+            ["Hélas", "Yardsale"],
+            ["Palace", "Bronze 56K"],
+            ["Supreme", "Noah"],
+            ["Dime", "Butter Goods"],
+            ["Parra", "Hélas"],
+            ["Carhartt WIP", "Dickies"],
+            ["Ben Davis", "Red Kap"],
+            ["Stan Ray", "Gramicci"],
+            ["Orslow", "RRL"],
+            ["Engineered Garments", "Needles"],
+            ["South2 West8", "Nepenthes"],
+            ["orSlow", "Warehouse"],
+            ["The Real McCoy's", "Buzz Rickson's"],
+            ["Stevenson Overall Co", "Iron Heart"],
+            ["Samurai Jeans", "Momotaro"]
+        ];
+
+        const STORAGE_KEYS = {
+            presets: "undercover_player_presets_v3",
+            settings: "undercover_settings_v3"
+        };
+
+        function byId(id) {
+            return document.getElementById(id);
+        }
+
+        function showS(id) {
+            document.querySelectorAll(".screen").forEach((s) => {
+                s.classList.remove("active");
+                s.scrollTop = 0;
+            });
+            byId(id).classList.add("active");
+            window.scrollTo(0, 0);
+        }
+
+        function rand(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function clamp(n, min, max) {
+            return Math.max(min, Math.min(max, n));
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizeWord(str) {
+            return String(str)
+                .trim()
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function normalizeName(str) {
+            return String(str)
+                .trim()
+                .replace(/\s+/g, " ");
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function generateSkyline(layerId, count, minH, maxH) {
+            const layer = byId(layerId);
+            if (!layer) return;
+
+            let html = "";
+            for (let i = 0; i < count; i++) {
+                const h = rand(minH, maxH);
+                const radius = rand(0, 8);
+                html += `
+                    <div class="building" style="
+                        height:${h}%;
+                        border-top-left-radius:${radius}px;
+                        border-top-right-radius:${radius}px;
+                    "></div>
+                `;
+            }
+            layer.innerHTML = html;
+        }
+
+        function initSkyline() {
+            generateSkyline("layer-back", 18, 26, 68);
+            generateSkyline("layer-mid", 22, 22, 80);
+            generateSkyline("layer-front", 28, 18, 92);
+        }
+
+        function createId() {
+            return `p_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        }
+
+        function sanitizePresetPlayers(list) {
+            if (!Array.isArray(list)) return [];
+            const output = [];
+            const seen = new Set();
+
+            for (const item of list) {
+                const clean = normalizeName(item).slice(0, 20);
+                const key = clean.toLowerCase();
+                if (!clean) continue;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                output.push(clean);
+                if (output.length >= 12) break;
+            }
+
+            return output;
+        }
+
+        function getPresets() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.presets) || "[]");
+                if (!Array.isArray(raw)) return [];
+                return raw
+                    .filter((preset) => preset && typeof preset.name === "string" && Array.isArray(preset.players))
+                    .map((preset) => ({
+                        id: typeof preset.id === "string" ? preset.id : createId(),
+                        name: normalizeName(preset.name).slice(0, 30),
+                        players: sanitizePresetPlayers(preset.players)
+                    }))
+                    .filter((preset) => preset.name && preset.players.length > 0);
+            } catch {
+                return [];
+            }
+        }
+
+        function setPresets(presets) {
+            localStorage.setItem(STORAGE_KEYS.presets, JSON.stringify(presets));
+        }
+
+        function loadSettings() {
+            try {
+                const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}");
+                byId("n-und").value = Number.isInteger(s.nU) ? s.nU : 1;
+                byId("n-wh").value = Number.isInteger(s.nW) ? s.nW : 0;
+            } catch {
+                byId("n-und").value = 1;
+                byId("n-wh").value = 0;
+            }
+            syncSettingsLimits();
+        }
+
+        function syncSettingsLimits() {
+            const nUInput = byId("n-und");
+            const nWInput = byId("n-wh");
+            const hint = byId("settings-hint");
+
+            if (!nUInput || !nWInput) return;
+
+            let nU = parseInt(nUInput.value, 10);
+            let nW = parseInt(nWInput.value, 10);
+
+            if (Number.isNaN(nU)) nU = 1;
+            if (Number.isNaN(nW)) nW = 0;
+
+            nU = Math.max(1, nU);
+            nW = Math.max(0, nW);
+
+            const strategicMaxU = Math.floor((players.length - nW - 1) / 2);
+            const maxU = Math.max(1, strategicMaxU);
+
+            if (nU > maxU) nU = maxU;
+
+            const maxW = Math.max(0, players.length - nU - 1);
+            if (nW > maxW) nW = maxW;
+
+            nUInput.value = nU;
+            nWInput.value = nW;
+            nUInput.max = String(maxU);
+            nWInput.max = String(maxW);
+
+            if (hint) {
+                if (players.length < 3) {
+                    hint.textContent = "Ajoute au moins 3 joueurs pour débloquer une configuration valide.";
+                } else if (strategicMaxU < 1) {
+                    hint.textContent = "Configuration trop serrée : ajoute des joueurs ou baisse le nombre de Mr. White / Undercover.";
+                } else {
+                    hint.textContent = `Limite recommandée : jusqu’à ${strategicMaxU} Undercover et ${maxW} Mr. White pour ${players.length} joueurs.`;
+                }
+            }
+        }
+
+        function saveSettings() {
+            syncSettingsLimits();
+
+            const nU = parseInt(byId("n-und").value, 10);
+            const nW = parseInt(byId("n-wh").value, 10);
+
+            localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
+                nU: Number.isNaN(nU) ? 1 : nU,
+                nW: Number.isNaN(nW) ? 0 : nW
+            }));
+
+            closeSettings();
+            openMessage("Réglages enregistrés", "Les paramètres de la partie ont bien été sauvegardés.");
+        }
+
+        function buildPlayersFromNames(names) {
+            return names.map((name, index) => ({
+                name,
+                avatar: avatars[index % avatars.length]
+            }));
+        }
+
+        function renderPresets() {
+            const list = byId("preset-list");
+            const presets = getPresets();
+
+            if (presets.length === 0) {
+                list.innerHTML = `<div class="empty-box">Aucun preset enregistré</div>`;
+                return;
+            }
+
+            list.innerHTML = presets.map((preset, i) => `
+                <div class="preset-row">
+                    <div class="preset-top">
+                        <div class="preset-left">
+                            <div class="preset-avatar">${avatars[i % avatars.length]}</div>
+                            <div class="preset-name-wrap">
+                                <div class="preset-name">${escapeHtml(preset.name)}</div>
+                                <div class="preset-count">${preset.players.length} joueur${preset.players.length > 1 ? "s" : ""}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preset-members">${escapeHtml(preset.players.join(", "))}</div>
+
+                    <div class="preset-actions">
+                        <button class="btn-secondary mini-btn" type="button" onclick="loadPreset('${preset.id}')">Charger</button>
+                        <button class="btn-danger mini-btn" type="button" onclick="deletePreset('${preset.id}')">Supprimer</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function saveCurrentAsPreset() {
+            const presetName = normalizeName(byId("preset-name-input").value).slice(0, 30);
+
+            if (!presetName) {
+                openMessage("Nom manquant", "Entre un nom pour enregistrer ce preset.");
+                return;
+            }
+
+            if (players.length === 0) {
+                openMessage("Liste vide", "Ajoute au moins un joueur avant d’enregistrer un preset.");
+                return;
+            }
+
+            const presetPlayers = players.map((p) => p.name);
+            const presets = getPresets();
+            const existingIndex = presets.findIndex((p) => p.name.toLowerCase() === presetName.toLowerCase());
+
+            const action = () => {
+                const nextPreset = {
+                    id: existingIndex >= 0 ? presets[existingIndex].id : createId(),
+                    name: presetName,
+                    players: sanitizePresetPlayers(presetPlayers)
+                };
+
+                if (existingIndex >= 0) {
+                    presets[existingIndex] = nextPreset;
+                } else {
+                    presets.push(nextPreset);
+                }
+
+                setPresets(presets);
+                byId("preset-name-input").value = "";
+                renderPresets();
+                openMessage("Preset enregistré", "La liste actuelle des joueurs a bien été sauvegardée.");
+            };
+
+            if (existingIndex >= 0) {
+                openConfirm(
+                    "Remplacer le preset",
+                    `Un preset nommé ${presetName} existe déjà. Veux-tu le remplacer ?`,
+                    action
+                );
+                return;
+            }
+
+            action();
+        }
+
+        function loadPreset(id) {
+            const presets = getPresets();
+            const preset = presets.find((p) => p.id === id);
+
+            if (!preset) {
+                openMessage("Preset introuvable", "Ce preset n’existe plus ou a été supprimé.");
+                renderPresets();
+                return;
+            }
+
+            players = buildPlayersFromNames(preset.players);
+            renderList();
+            updatePlayerCountChip();
+            syncSettingsLimits();
+            openMessage("Preset chargé", `Le preset ${preset.name} a été chargé dans la liste actuelle.`);
+        }
+
+        function deletePreset(id) {
+            const presets = getPresets();
+            const preset = presets.find((p) => p.id === id);
+
+            if (!preset) {
+                renderPresets();
+                return;
+            }
+
+            openConfirm(
+                "Supprimer le preset",
+                `Le preset ${preset.name} va être supprimé définitivement.`,
+                () => {
+                    const next = getPresets().filter((p) => p.id !== id);
+                    setPresets(next);
+                    renderPresets();
+                }
+            );
+        }
+
+        function clearAllPresets() {
+            const presets = getPresets();
+
+            if (presets.length === 0) {
+                openMessage("Aucun preset", "Il n’y a aucun preset à supprimer.");
+                return;
+            }
+
+            openConfirm(
+                "Effacer tous les presets",
+                "Cette action supprime tous les presets enregistrés localement sur cet appareil.",
+                () => {
+                    localStorage.removeItem(STORAGE_KEYS.presets);
+                    renderPresets();
+                }
+            );
+        }
+
+        function updatePlayerCountChip() {
+            const chip = byId("player-count-chip");
+            chip.textContent = `👥 ${players.length} / 12`;
+        }
+
+        function updateAliveCountChip() {
+            const alive = roles.filter((p) => !p.elim).length;
+            const total = roles.length;
+            byId("alive-count-chip").textContent = `🎯 ${alive} / ${total} actifs`;
+        }
+
+        function renderList() {
+            const list = byId("p-list");
+
+            if (players.length === 0) {
+                list.innerHTML = `<div class="empty-box">Aucun joueur ajouté</div>`;
+                syncSettingsLimits();
+                return;
+            }
+
+            list.innerHTML = players.map((p, i) => `
+                <div class="player-row">
+                    <div class="player-meta">
+                        <span class="avatar-modern">${p.avatar}</span>
+                        <span class="player-name">${escapeHtml(p.name)}</span>
+                    </div>
+                    <button class="remove-btn" type="button" onclick="removeP(${i})" aria-label="Supprimer ${escapeHtml(p.name)}">✕</button>
+                </div>
+            `).join("");
+
+            syncSettingsLimits();
+        }
+
+        function addP() {
+            const input = byId("p-name");
+            const name = normalizeName(input.value).slice(0, 20);
+
+            if (!name) {
+                openMessage("Nom manquant", "Entre un nom de joueur pour l’ajouter à la partie.");
+                return;
+            }
+
+            if (players.length >= 12) {
+                openMessage("Maximum atteint", "La partie ne peut pas contenir plus de 12 joueurs.");
+                return;
+            }
+
+            const exists = players.some((p) => p.name.toLowerCase() === name.toLowerCase());
+            if (exists) {
+                openMessage("Nom déjà utilisé", "Ce nom est déjà présent dans la liste des joueurs.");
+                return;
+            }
+
+            players.push({
+                name,
+                avatar: avatars[players.length % avatars.length]
+            });
+
+            input.value = "";
+            renderList();
+            updatePlayerCountChip();
+            syncSettingsLimits();
+        }
+
+        function removeP(index) {
+            players.splice(index, 1);
+            players = players.map((p, i) => ({
+                ...p,
+                avatar: avatars[i % avatars.length]
+            }));
+            renderList();
+            updatePlayerCountChip();
+            syncSettingsLimits();
+        }
+
+        function openHelp() {
+            const modal = byId("help-modal");
+            modal.classList.add("active");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeHelp() {
+            const modal = byId("help-modal");
+            modal.classList.remove("active");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        function openSettings() {
+            syncSettingsLimits();
+            const modal = byId("settings-modal");
+            modal.classList.add("active");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeSettings() {
+            const modal = byId("settings-modal");
+            modal.classList.remove("active");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        function openMessage(title, text) {
+            byId("message-title").textContent = title;
+            byId("message-text").textContent = text;
+            byId("message-modal").classList.add("active");
+            byId("message-modal").setAttribute("aria-hidden", "false");
+        }
+
+        function closeMessage() {
+            byId("message-modal").classList.remove("active");
+            byId("message-modal").setAttribute("aria-hidden", "true");
+        }
+
+        function openConfirm(title, text, onYes) {
+            byId("confirm-title").textContent = title;
+            byId("confirm-text").textContent = text;
+            byId("confirm-modal").classList.add("active");
+            byId("confirm-modal").setAttribute("aria-hidden", "false");
+
+            byId("confirm-yes-btn").onclick = () => {
+                closeConfirm();
+                onYes();
+            };
+
+            byId("confirm-no-btn").onclick = () => {
+                closeConfirm();
+            };
+        }
+
+        function closeConfirm() {
+            byId("confirm-modal").classList.remove("active");
+            byId("confirm-modal").setAttribute("aria-hidden", "true");
+        }
+
+        function getVisibleDescription(roleType) {
+            if (roleType === "Mr. White") {
+                return "Tu n’as aucun mot. Observe bien les autres, improvise et essaie de rester crédible.";
+            }
+
+            return "Mémorise ce que tu vois, puis rends le téléphone.";
+        }
+
+        function prepareGame() {
+            const nU = parseInt(byId("n-und").value, 10);
+            const nW = parseInt(byId("n-wh").value, 10);
+
+            const pair = pairs[Math.floor(Math.random() * pairs.length)];
+            const reverse = Math.random() > 0.5;
+
+            const civilWord = reverse ? pair[0] : pair[1];
+            const undercoverWord = reverse ? pair[1] : pair[0];
+            currentCivilWord = civilWord;
+
+            let generatedRoles = [];
+
+            for (let i = 0; i < nU; i++) {
+                generatedRoles.push({
+                    t: "Undercover",
+                    w: undercoverWord
+                });
+            }
+
+            for (let i = 0; i < nW; i++) {
+                generatedRoles.push({
+                    t: "Mr. White",
+                    w: "AUCUN MOT"
+                });
+            }
+
+            while (generatedRoles.length < players.length) {
+                generatedRoles.push({
+                    t: "Civil",
+                    w: civilWord
+                });
+            }
+
+            generatedRoles = shuffleArray(generatedRoles);
+
+            roles = players.map((p, i) => ({
+                ...p,
+                ...generatedRoles[i],
+                elim: false
+            }));
+
+            currentIdx = 0;
+        }
+
+        function showLoading(callback) {
+            if (gameStarting) return;
+            gameStarting = true;
+
+            const overlay = byId("loading-overlay");
+            overlay.classList.add("active");
+            overlay.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+
+            setTimeout(() => {
+                overlay.classList.remove("active");
+                overlay.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+                gameStarting = false;
+                if (typeof callback === "function") callback();
+            }, 1800);
+        }
+
+        function start() {
+            if (gameStarting) return;
+
+            if (players.length < 3) {
+                openMessage("Pas assez de joueurs", "Il faut au moins 3 joueurs pour commencer une partie.");
+                return;
+            }
+
+            syncSettingsLimits();
+
+            const nU = parseInt(byId("n-und").value, 10);
+            const nW = parseInt(byId("n-wh").value, 10);
+
+            if (Number.isNaN(nU) || Number.isNaN(nW)) {
+                openMessage("Réglages invalides", "Vérifie les nombres d’Undercover et de Mr. White.");
+                return;
+            }
+
+            if (nU < 1) {
+                openMessage("Réglage invalide", "Il faut au moins 1 Undercover dans la partie.");
+                return;
+            }
+
+            if (nW < 0) {
+                openMessage("Réglage invalide", "Le nombre de Mr. White ne peut pas être négatif.");
+                return;
+            }
+
+            const strategicMaxU = Math.floor((players.length - nW - 1) / 2);
+            if (nU > strategicMaxU) {
+                openMessage(
+                    "Trop d’Undercover",
+                    `Avec ${players.length} joueurs et ${nW} Mr. White, le maximum stratégique est de ${Math.max(1, strategicMaxU)} Undercover.`
+                );
+                syncSettingsLimits();
+                return;
+            }
+
+            const maxW = Math.max(0, players.length - nU - 1);
+            if (nW > maxW) {
+                openMessage(
+                    "Trop de Mr. White",
+                    `Avec ${players.length} joueurs et ${nU} Undercover, le maximum est de ${maxW} Mr. White.`
+                );
+                syncSettingsLimits();
+                return;
+            }
+
+            if (nU + nW >= players.length) {
+                openMessage("Répartition impossible", "Il faut laisser au moins 1 Civil dans la partie.");
+                return;
+            }
+
+            setupSnapshot = {
+                players: JSON.parse(JSON.stringify(players)),
+                nU,
+                nW
+            };
+
+            prepareGame();
+
+            showLoading(() => {
+                showPass();
+            });
+        }
+
+        function showPass() {
+            const p = roles[currentIdx];
+            byId("current-player-name").textContent = p.name;
+            byId("p-avatar-pass").textContent = p.avatar;
+            showS("pass-screen");
+        }
+
+        function resetCardState() {
+            const card = byId("swipe-card");
+            const cardInner = byId("card-inner");
+            const instruction = byId("swipe-instruction");
+
+            card.classList.remove("revealed", "animating");
+            card.dataset.dragX = "0";
+            card.dataset.revealProgress = "0";
+            card.style.transform = "translateX(0px) rotateZ(0deg)";
+            cardInner.style.transform = "rotateY(0deg)";
+
+            instruction.style.opacity = "1";
+            instruction.style.transform = "translateX(0)";
+        }
+
+        function applyCardTransform(progress) {
+            const card = byId("swipe-card");
+            const cardInner = byId("card-inner");
+            const instruction = byId("swipe-instruction");
+
+            const clamped = Math.max(0, Math.min(1, progress));
+            const rotateY = clamped * 180;
+            const translateX = clamped * 16;
+            const rotateZ = clamped * 1.5;
+
+            card.dataset.revealProgress = String(clamped);
+            card.style.transform = `translateX(${translateX}px) rotateZ(${rotateZ}deg)`;
+            cardInner.style.transform = `rotateY(${rotateY}deg)`;
+
+            const instructionOpacity = Math.max(0, 1 - clamped * 1.35);
+            instruction.style.opacity = String(instructionOpacity);
+            instruction.style.transform = `translateX(${clamped * 26}px)`;
+        }
+
+        function goReveal() {
+            const p = roles[currentIdx];
+
+            byId("p-avatar-reveal").textContent = p.avatar;
+            byId("p-name-reveal").textContent = p.name.toUpperCase();
+
+            const roleBadge = byId("p-role-reveal");
+            const secretWord = byId("secret-word");
+            const roleDescription = byId("role-description");
+
+            if (p.t === "Mr. White") {
+                roleBadge.textContent = "MR. WHITE";
+                roleBadge.classList.add("show");
+                secretWord.textContent = "AUCUN MOT";
+            } else {
+                roleBadge.classList.remove("show");
+                secretWord.textContent = p.w.toUpperCase();
+            }
+
+            roleDescription.textContent = getVisibleDescription(p.t);
+
+            resetCardState();
+            showS("reveal-screen");
+        }
+
+        function next() {
+            currentIdx++;
+            if (currentIdx < roles.length) {
+                showPass();
+            } else {
+                showVote();
+            }
+        }
+
+        function showVote() {
+            const alivePlayers = roles.filter((p) => !p.elim);
+            const starterPool = alivePlayers.length ? alivePlayers : roles;
+            const starter = starterPool[Math.floor(Math.random() * starterPool.length)].name;
+
+            byId("starter-info").textContent = `Ordre de parole : commencez par ${starter.toUpperCase()}`;
+
+            byId("grid").innerHTML = roles.map((p, i) => `
+                <div class="player-card ${p.elim ? "eliminated" : ""}" onclick="askElim(${i})">
+                    <div class="player-card-avatar avatar-modern" style="width:68px;height:68px;border-radius:22px;margin:0 auto 10px;font-size:2rem;">${p.avatar}</div>
+                    <div class="player-card-name">${escapeHtml(p.name)}</div>
+                    <div class="player-card-role">${p.elim ? escapeHtml(p.t) : ""}</div>
+                </div>
+            `).join("");
+
+            updateAliveCountChip();
+            showS("vote-screen");
+        }
+
+        function askElim(i) {
+            if (roles[i].elim) return;
+
+            pendingEliminationIndex = i;
+            openConfirm(
+                "Confirmer l’élimination",
+                `Tu es sur le point d’éliminer ${roles[i].name}. Confirmer ce choix ?`,
+                () => handleElimination(i)
+            );
+        }
+
+        function handleElimination(i) {
+            roles[i].elim = true;
+
+            if (roles[i].t === "Mr. White") {
+                openMrWhiteGuess(i);
+                return;
+            }
+
+            showVote();
+        }
+
+        function openMrWhiteGuess(i) {
+            const p = roles[i];
+            byId("mw-avatar").textContent = p.avatar;
+            byId("mw-title").textContent = `${p.name} est Mr. White`;
+            byId("mw-sub").textContent = "Dernière chance : tente de deviner le mot des civils. Si la réponse est exacte, tu survis.";
+            byId("mw-guess-input").value = "";
+            byId("mw-guess-result").textContent = "";
+            byId("mw-guess-result").className = "guess-result";
+            pendingEliminationIndex = i;
+            showS("mrwhite-guess-screen");
+        }
+
+        function submitMrWhiteGuess() {
+            if (pendingEliminationIndex === null) {
+                showVote();
+                return;
+            }
+
+            const attempt = byId("mw-guess-input").value.trim();
+            if (!attempt) {
+                byId("mw-guess-result").textContent = "Écris un mot ou abandonne.";
+                byId("mw-guess-result").className = "guess-result status-danger";
+                return;
+            }
+
+            const success = normalizeWord(attempt) === normalizeWord(currentCivilWord);
+
+            if (success) {
+                roles[pendingEliminationIndex].elim = false;
+                byId("mw-guess-result").textContent = "Bonne réponse. Mr. White revient dans la partie.";
+                byId("mw-guess-result").className = "guess-result status-success";
+
+                setTimeout(() => {
+                    pendingEliminationIndex = null;
+                    showVote();
+                }, 1200);
+            } else {
+                byId("mw-guess-result").textContent = `Mauvaise réponse. Le bon mot était : ${currentCivilWord.toUpperCase()}`;
+                byId("mw-guess-result").className = "guess-result status-danger";
+
+                setTimeout(() => {
+                    pendingEliminationIndex = null;
+                    showVote();
+                }, 1500);
+            }
+        }
+
+        function skipMrWhiteGuess() {
+            if (pendingEliminationIndex !== null) {
+                showVote();
+                pendingEliminationIndex = null;
+            } else {
+                showVote();
+            }
+        }
+
+        function backToSetup() {
+            openConfirm(
+                "Retour à la configuration",
+                "Tu vas revenir à l’écran d’accueil pour modifier les joueurs ou les réglages avant de relancer une partie.",
+                () => {
+                    if (setupSnapshot) {
+                        players = JSON.parse(JSON.stringify(setupSnapshot.players));
+                        byId("n-und").value = setupSnapshot.nU;
+                        byId("n-wh").value = setupSnapshot.nW;
+                    }
+
+                    renderList();
+                    updatePlayerCountChip();
+                    renderPresets();
+                    syncSettingsLimits();
+                    showS("setup-screen");
+                }
+            );
+        }
+
+        function newGame() {
+            openConfirm(
+                "Nouvelle partie",
+                "Cette action relance une nouvelle partie et efface la progression actuelle.",
+                () => {
+                    roles = [];
+                    currentIdx = 0;
+                    currentCivilWord = "";
+                    pendingEliminationIndex = null;
+                    showS("setup-screen");
+                }
+            );
+        }
+
+        const card = byId("swipe-card");
+        let startX = 0;
+        let currentX = 0;
+        let isDraggingCard = false;
+        let mouseDown = false;
+
+        function handleCardMove(clientX) {
+            currentX = clientX;
+            const deltaX = currentX - startX;
+            const width = Math.max(card.offsetWidth, 1);
+            const progress = Math.max(0, Math.min(1, deltaX / (width * 0.66)));
+            card.dataset.dragX = String(deltaX);
+            applyCardTransform(progress);
+        }
+
+        function handleCardEnd(endX) {
+            card.classList.add("animating");
+            isDraggingCard = false;
+
+            const deltaX = endX - startX;
+            const width = Math.max(card.offsetWidth, 1);
+            const success = deltaX > width * 0.3;
+
+            if (success) {
+                applyCardTransform(1);
+                card.classList.add("revealed");
+            } else {
+                applyCardTransform(0);
+                card.classList.remove("revealed");
+            }
+        }
+
+        card.addEventListener("touchstart", (e) => {
+            if (!e.touches || !e.touches.length) return;
+            isDraggingCard = true;
+            startX = e.touches[0].clientX;
+            currentX = startX;
+            card.classList.remove("animating");
+        }, { passive: true });
+
+        card.addEventListener("touchmove", (e) => {
+            if (!isDraggingCard || !e.touches || !e.touches.length) return;
+            handleCardMove(e.touches[0].clientX);
+        }, { passive: true });
+
+        card.addEventListener("touchend", (e) => {
+            const endX = e.changedTouches && e.changedTouches.length ? e.changedTouches[0].clientX : currentX;
+            handleCardEnd(endX);
+        }, { passive: true });
+
+        card.addEventListener("touchcancel", () => {
+            card.classList.add("animating");
+            isDraggingCard = false;
+            applyCardTransform(0);
+        }, { passive: true });
+
+        card.addEventListener("mousedown", (e) => {
+            mouseDown = true;
+            isDraggingCard = true;
+            startX = e.clientX;
+            currentX = startX;
+            card.classList.remove("animating");
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            if (!mouseDown || !isDraggingCard) return;
+            handleCardMove(e.clientX);
+        });
+
+        window.addEventListener("mouseup", (e) => {
+            if (!mouseDown) return;
+            mouseDown = false;
+            handleCardEnd(e.clientX);
+        });
+
+        function bindEvents() {
+            byId("add-player-btn").addEventListener("click", addP);
+            byId("start-btn").addEventListener("click", start);
+            byId("go-reveal-btn").addEventListener("click", goReveal);
+            byId("next-btn").addEventListener("click", next);
+            byId("new-game-btn").addEventListener("click", newGame);
+            byId("mw-try-btn").addEventListener("click", submitMrWhiteGuess);
+            byId("mw-skip-btn").addEventListener("click", skipMrWhiteGuess);
+            byId("help-open-btn").addEventListener("click", openHelp);
+            byId("settings-open-btn").addEventListener("click", openSettings);
+            byId("message-ok-btn").addEventListener("click", closeMessage);
+            byId("save-preset-btn").addEventListener("click", saveCurrentAsPreset);
+            byId("clear-presets-btn").addEventListener("click", clearAllPresets);
+
+            byId("p-name").addEventListener("keypress", (e) => {
+                if (e.key === "Enter") addP();
+            });
+
+            byId("preset-name-input").addEventListener("keypress", (e) => {
+                if (e.key === "Enter") saveCurrentAsPreset();
+            });
+
+            byId("mw-guess-input").addEventListener("keypress", (e) => {
+                if (e.key === "Enter") submitMrWhiteGuess();
+            });
+
+            byId("n-und").addEventListener("input", syncSettingsLimits);
+            byId("n-wh").addEventListener("input", syncSettingsLimits);
+
+            ["help-modal", "settings-modal", "message-modal", "confirm-modal"].forEach((id) => {
+                byId(id).addEventListener("click", (e) => {
+                    if (e.target.id !== id) return;
+                    if (id === "help-modal") closeHelp();
+                    if (id === "settings-modal") closeSettings();
+                    if (id === "message-modal") closeMessage();
+                    if (id === "confirm-modal") closeConfirm();
+                });
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeHelp();
+                    closeSettings();
+                    closeMessage();
+                    closeConfirm();
+                }
+            });
+        }
+
+        function init() {
+            initSkyline();
+            loadSettings();
+            renderList();
+            renderPresets();
+            updatePlayerCountChip();
+            syncSettingsLimits();
+            bindEvents();
+            resetCardState();
+        }
+
+        init();
+
+        window.openHelp = openHelp;
+        window.closeHelp = closeHelp;
+        window.openSettings = openSettings;
+        window.closeSettings = closeSettings;
+        window.saveSettings = saveSettings;
+        window.closeMessage = closeMessage;
+        window.closeConfirm = closeConfirm;
+        window.removeP = removeP;
+        window.loadPreset = loadPreset;
+        window.deletePreset = deletePreset;
+        window.askElim = askElim;
+        window.backToSetup = backToSetup;
+    </script>
+</body>
+</html>
+```
